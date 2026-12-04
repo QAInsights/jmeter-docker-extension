@@ -15,7 +15,7 @@ ARG EXTENSION_NAME='JMeter'
 ARG DESCRIPTION='Execute JMeter tests in Docker'
 ARG DESCRIPTION_LONG="<h1>Apache JMeter Docker Extension</h1> \
 <h2>⚡️ Features</h2><ul> \
-<li>Includes base image 'qainsights/jmeter:latest by default</li> \
+<li>Includes base image multi-arch qainsights/jmeter:5.6.3 by default</li> \
 <li>Light-weight and secured container</li> \
 <li>Interactive charts</li> \
 <li>Supports JMeter plugins</li> \

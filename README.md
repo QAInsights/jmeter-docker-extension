@@ -7,7 +7,7 @@ Run your JMeter load tests without installing JMeter in your local inside Docker
 
 # ⛳️ Features
 
-✅ Includes base image `qainsights/jmeter:latest` by default  
+✅ Includes base image multi-arch (amd64, arm64) `qainsights/jmeter:5.6.3` by default  
 ✅ Light-weight and secured container  
 ✅ Interactive charts  
 ✅ Supports JMeter plugins  
