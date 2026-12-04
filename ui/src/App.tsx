@@ -460,7 +460,7 @@ async function runJMeter( testPlan: string,
 
 export function App() {
   const [response, setResponse] = React.useState<string>();
-  const [imageName, setImageName] = React.useState('qainsights/jmeter:latest');
+  const [imageName, setImageName] = React.useState('qainsights/jmeter:5.6.3');
   const [volumePath, setVolumePath] = React.useState<string>();
   const [proxyName, setProxyName] = React.useState<string>();
   const [proxyPort, setProxyPort] = React.useState<string>();
@@ -469,8 +469,8 @@ export function App() {
   const [jmeterPropertyFile1, setJMeterPropertyFile1] = React.useState<string>();
   const [jmeterPropertyFile2, setJMeterPropertyFile2] = React.useState<string>();
   const [testPlan, setTestPlan] = React.useState<string>();
-  const [resultsPath, setResultsPath] = React.useState<string>();
-  const [logsPath, setLogsPath] = React.useState<string>();
+  const [resultsPath, setResultsPath] = React.useState<string>('/jmeter-tests/result.jtl');
+  const [logsPath, setLogsPath] = React.useState<string>('/jmeter-tests/run.log');
   const [isTestRunning, setIsTestRunning] = React.useState<boolean>(false);
   
   const [cpus, setCpus] = React.useState<string>();
@@ -593,11 +593,11 @@ export function App() {
                       </Stack>
                       <TextField
                         label="JMeter Image"
-                        helperText="JMeter image e.g. qainsights/jmeter:latest"
+                        helperText="JMeter image e.g. qainsights/jmeter:5.6.3"
                         fullWidth
                         variant="outlined"
                         minRows={1}
-                        defaultValue="qainsights/jmeter:latest"
+                        defaultValue="qainsights/jmeter:5.6.3"
                         value={imageName ?? ''}
                         required
                         // disabled
@@ -687,8 +687,8 @@ export function App() {
                       variant="outlined"
                       minRows={1}
                       required
-                      defaultValue="/jmeter-logs/run.log"
-                      placeholder='/jmeter-logs/run.log'
+                      defaultValue="/jmeter-tests/run.log"
+                      placeholder='/jmeter-tests/run.log'
                       value={logsPath ?? ''}
                       onChange={(logsPath) => setLogsPath(logsPath.target.value.trim())}
                     /> 
@@ -699,8 +699,8 @@ export function App() {
                     variant="outlined"
                     minRows={1}
                     required
-                    defaultValue="/jmeter-logs/result.jtl"
-                    placeholder='/jmeter-logs/result.jtl'
+                    defaultValue="/jmeter-tests/result.jtl"
+                    placeholder='/jmeter-tests/result.jtl'
                     value={resultsPath ?? ''}
                     onChange={(resultsPath) => setResultsPath(resultsPath.target.value.trim())}
                     /> 
