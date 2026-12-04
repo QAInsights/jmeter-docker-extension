@@ -259,6 +259,10 @@ async function runJMeter( testPlan: string,
         ddClient.desktopUI.toast.warning('Results must contain a file with extension.');
         return;
       }
+      if (logsPath.includes('.')) {
+        let logsPathArray = logsPath.split('.');
+        logsPath = logsPathArray[0] + '-' + resultsId + '.' + logsPathArray[1];
+      }
 
         // Pull JMeter Image
       const output = await ddClient.docker.cli.exec("pull", [
@@ -287,6 +291,14 @@ async function runJMeter( testPlan: string,
       ddClient.desktopUI.toast.success(`Test Plan Path: ${testPlanPath}`);
 
       let fullTestPath = `${containerVolumePath}\/${testPlanPath}`;
+
+      // Relative log and result paths are written to the mounted folder.
+      if (!resultsPath.startsWith('/')) {
+        resultsPath = `${containerVolumePath}/${resultsPath}`;
+      }
+      if (!logsPath.startsWith('/')) {
+        logsPath = `${containerVolumePath}/${logsPath}`;
+      }
       ddClient.desktopUI.toast.success(`Full Test Path: ${fullTestPath}`);
       // ddClient.desktopUI.toast.success(fullTestPath);
       
@@ -469,8 +481,8 @@ export function App() {
   const [jmeterPropertyFile1, setJMeterPropertyFile1] = React.useState<string>();
   const [jmeterPropertyFile2, setJMeterPropertyFile2] = React.useState<string>();
   const [testPlan, setTestPlan] = React.useState<string>();
-  const [resultsPath, setResultsPath] = React.useState<string>('/jmeter-tests/result.jtl');
-  const [logsPath, setLogsPath] = React.useState<string>('/jmeter-tests/run.log');
+  const [resultsPath, setResultsPath] = React.useState<string>('result.jtl');
+  const [logsPath, setLogsPath] = React.useState<string>('run.log');
   const [isTestRunning, setIsTestRunning] = React.useState<boolean>(false);
   
   const [cpus, setCpus] = React.useState<string>();
@@ -682,25 +694,25 @@ export function App() {
                     
                   <TextField
                       label="Logs"
-                      helperText="Add Logs path e.g. /jmeter-tests/run.log"
+                      helperText="Logs file, relative to the mounted folder, e.g. run.log"
                       fullWidth
                       variant="outlined"
                       minRows={1}
                       required
-                      defaultValue="/jmeter-tests/run.log"
-                      placeholder='/jmeter-tests/run.log'
+                      defaultValue="run.log"
+                      placeholder='run.log'
                       value={logsPath ?? ''}
                       onChange={(logsPath) => setLogsPath(logsPath.target.value.trim())}
                     /> 
                   <TextField
                     label="Results"
-                    helperText="Add Results path e.g. /jmeter-tests/result.jtl"
+                    helperText="Results file, relative to the mounted folder, e.g. result.jtl"
                     fullWidth
                     variant="outlined"
                     minRows={1}
                     required
-                    defaultValue="/jmeter-tests/result.jtl"
-                    placeholder='/jmeter-tests/result.jtl'
+                    defaultValue="result.jtl"
+                    placeholder='result.jtl'
                     value={resultsPath ?? ''}
                     onChange={(resultsPath) => setResultsPath(resultsPath.target.value.trim())}
                     /> 
