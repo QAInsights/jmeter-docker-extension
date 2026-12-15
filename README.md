@@ -2,6 +2,8 @@
 
 Run your JMeter load tests without installing JMeter in your local inside Docker Desktop using this awesome extension.
 
+For AI assistance when authoring test plans in the desktop JMeter GUI, try [Feather Wand Free](https://jmeter.ai/feather-wand-free/). No API key is needed to start. See [Feather Wand on GitHub](https://github.com/QAInsights/jmeter-ai) for installation and docs.
+
 ![JMeter Docker Extension](./assets/JMeter-Docker-Extension.png)
 ![Interactive Charts](./assets/Interactive-Charts.png)
 
